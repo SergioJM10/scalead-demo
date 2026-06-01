@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scalead — Metodología para Empresas de Fumigación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0000; --surface:#140202; --surface2:#1c0303; --surface3:#230404;
+  --border:rgba(255,255,255,0.06); --border2:rgba(255,255,255,0.12); --border-red:rgba(200,30,30,0.35);
+  --text:#f5f0f0; --muted:#9a8585; --muted2:#6b5555;
+  --red:#c81e1e; --red2:#e02020; --red3:#ff3333;
+  --red-glow:rgba(200,30,30,0.18); --red-bg:rgba(200,30,30,0.10);
+  --green:#3ddc84; --green-bg:rgba(61,220,132,0.08); --green-border:rgba(61,220,132,0.25);
+  --warn:#e09020; --warn-bg:rgba(224,144,32,0.10); --warn-border:rgba(224,144,32,0.25);
+  --blue:#4a9eff; --blue-bg:rgba(74,158,255,0.08); --blue-border:rgba(74,158,255,0.25);
+  --purple:#a855f7; --purple-bg:rgba(168,85,247,0.08); --purple-border:rgba(168,85,247,0.25);
+  --r:10px; --rlg:16px; --rxl:22px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px 200px}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:.9rem 2.5rem;display:flex;align-items:center;justify-content:space-between;background:rgba(13,0,0,0.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo-wrap{display:flex;align-items:center;gap:.8rem}
+.nav-brand{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.08em;color:var(--text)}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.8rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-admin-btn{background:none;border:1px solid var(--border-red);color:var(--muted);padding:.38rem 1rem;border-radius:var(--r);cursor:pointer;font-size:.73rem;font-family:'DM Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;transition:all .2s}
+.nav-admin-btn:hover{border-color:var(--red2);color:var(--red2)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7rem 2rem 5rem;position:relative;overflow:hidden}
+.hero-radial{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 70% 55% at 50% 35%,rgba(160,10,10,0.28) 0%,transparent 68%)}
+.hero-radial2{position:absolute;bottom:-10%;left:50%;transform:translateX(-50%);width:60%;height:40%;background:radial-gradient(ellipse,rgba(100,0,0,0.15),transparent 70%);z-index:0}
+.hero-grid{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-grid::before{content:'';position:absolute;inset:-50%;background-image:repeating-linear-gradient(60deg,transparent,transparent 58px,rgba(255,255,255,0.018) 58px,rgba(255,255,255,0.018) 59px);transform:rotate(-10deg)}
+.hero-content{position:relative;z-index:1;max-width:860px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.55rem;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--red2);margin-bottom:1.75rem}
+.hero-eyebrow-dot{width:7px;height:7px;border-radius:50%;background:var(--red2);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,9vw,8.5rem);letter-spacing:.02em;line-height:.95;margin-bottom:1.5rem;color:var(--text)}
+.hero h1 em{font-style:italic;color:var(--red2)}
+.hero-sub{font-size:1.05rem;color:var(--muted);max-width:520px;margin:0 auto 3rem;font-weight:300;line-height:1.7}
+.hero-ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:3.5rem}
+.btn-red{background:var(--red);color:#fff;font-family:'DM Sans',sans-serif;font-weight:600;font-size:.9rem;padding:.8rem 2rem;border-radius:var(--r);border:none;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;letter-spacing:.02em}
+.btn-red:hover{background:var(--red2);transform:translateY(-1px)}
+.btn-outline{background:none;color:var(--text);font-family:'DM Sans',sans-serif;font-weight:500;font-size:.9rem;padding:.8rem 2rem;border-radius:var(--r);border:1px solid var(--border2);cursor:pointer;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center}
+.btn-outline:hover{border-color:var(--red);color:var(--red)}
+.hero-stats{display:flex;justify-content:center;gap:0;position:relative;z-index:1}
+.hero-stat{padding:1.1rem 2.5rem;border:1px solid var(--border);background:rgba(255,255,255,0.025);backdrop-filter:blur(6px)}
+.hero-stat:first-child{border-radius:var(--r) 0 0 var(--r)}
+.hero-stat:last-child{border-radius:0 var(--r) var(--r) 0}
+.hero-stat:not(:first-child){border-left:none}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;letter-spacing:.04em;color:var(--text);line-height:1}
+.stat-num span{color:var(--red2)}
+.stat-label{font-size:.67rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted2);margin-top:.2rem}
+
+/* ── SECTIONS ── */
+.section-wrap{padding:6rem 2rem;max-width:1080px;margin:0 auto}
+.s-label{font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--red2);margin-bottom:.85rem;display:flex;align-items:center;gap:.6rem}
+.s-label::before{content:'';display:inline-block;width:18px;height:2px;background:var(--red2)}
+.s-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4.5rem);letter-spacing:.03em;line-height:.95;margin-bottom:.85rem;color:var(--text)}
+.s-title em{color:var(--red2);font-style:normal}
+.s-sub{color:var(--muted);font-size:.95rem;max-width:500px;font-weight:300;line-height:1.7}
+.divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--border2) 30%,var(--border2) 70%,transparent)}
+
+/* ── HOW IT WORKS ── */
+.how-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3rem}
+.pillar-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rlg);padding:2rem;position:relative;overflow:hidden;transition:border-color .3s}
+.pillar-card:hover{border-color:var(--border-red)}
+.pillar-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),var(--red2))}
+.pillar-tag{font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red2);border:1px solid var(--border-red);padding:.25rem .7rem;border-radius:999px;display:inline-block;margin-bottom:1rem}
+.pillar-title{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:.04em;color:var(--text);margin-bottom:.5rem}
+.pillar-desc{font-size:.85rem;color:var(--muted);margin-bottom:1.25rem;line-height:1.65}
+.steps-list{list-style:none;display:flex;flex-direction:column;gap:.7rem}
+.steps-list li{display:flex;align-items:flex-start;gap:.7rem;font-size:.85rem;color:var(--muted);line-height:1.5}
+.step-dot{flex-shrink:0;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--red),#7a0000);display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;color:#fff;margin-top:2px}
+
+/* ── PERSONALIZACIÓN BANNER ── */
+.custom-banner{background:var(--surface);border:1px solid var(--border-red);border-radius:var(--rlg);padding:2.5rem;position:relative;overflow:hidden;margin-bottom:3rem}
+.custom-banner::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),var(--red2),var(--red))}
+.custom-banner-inner{display:grid;grid-template-columns:1fr 1.4fr;gap:2.5rem;align-items:start}
+.cb-left h3{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.04em;line-height:1;margin-bottom:.75rem}
+.cb-left h3 em{color:var(--red2);font-style:normal}
+.cb-left p{font-size:.88rem;color:var(--muted);line-height:1.7;margin-bottom:1.25rem}
+.custom-tag{display:inline-flex;align-items:center;gap:.4rem;background:linear-gradient(135deg,rgba(200,30,30,0.25),rgba(200,30,30,0.1));border:1px solid var(--border-red);color:var(--red2);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.35rem .85rem;border-radius:999px}
+.custom-tag-dot{width:6px;height:6px;border-radius:50%;background:var(--red2);animation:blink 1.5s infinite}
+.cb-right{display:flex;flex-direction:column;gap:.6rem}
+.custom-item{display:flex;align-items:center;gap:.85rem;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:.75rem 1rem;transition:border-color .2s}
+.custom-item:hover{border-color:var(--border-red)}
+.ci-icon{width:32px;height:32px;border-radius:var(--r);background:var(--red-bg);border:1px solid var(--border-red);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.ci-text strong{font-size:.85rem;color:var(--text);display:block;font-weight:600}
+.ci-text span{font-size:.75rem;color:var(--muted)}
+.ci-badge{margin-left:auto;background:var(--red-bg);border:1px solid var(--border-red);color:var(--red2);font-size:.65rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.2rem .6rem;border-radius:999px;flex-shrink:0}
+
+/* ── BOT DEMO ── */
+.demo-layout{display:grid;grid-template-columns:1fr 400px;gap:2rem;margin-top:3rem;align-items:start}
+.bot-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--rlg);overflow:hidden;position:relative}
+.bot-header{padding:1rem 1.25rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.75rem;background:var(--surface2)}
+.bot-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--red),#5a0000);display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;border:1.5px solid var(--border-red)}
+.bot-info{flex:1}
+.bot-name{font-weight:600;font-size:.88rem;color:var(--text)}
+.bot-status{font-size:.7rem;color:var(--green);display:flex;align-items:center;gap:.3rem}
+.bot-status::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--green);display:inline-block}
+.bot-chat{padding:1.1rem;min-height:300px;max-height:420px;overflow-y:auto;display:flex;flex-direction:column;gap:.75rem}
+.bot-chat::-webkit-scrollbar{width:3px} .bot-chat::-webkit-scrollbar-track{background:transparent} .bot-chat::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.chat-msg{max-width:84%;padding:.65rem .95rem;border-radius:var(--r);font-size:.85rem;line-height:1.55;animation:msgIn .25s ease}
+@keyframes msgIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.chat-msg.bot{background:var(--surface2);border:1px solid var(--border);align-self:flex-start;border-bottom-left-radius:3px;color:var(--text)}
+.chat-msg.user{background:linear-gradient(135deg,var(--red),#8a0a0a);border:none;color:#fff;align-self:flex-end;border-bottom-right-radius:3px;font-weight:500}
+.chat-typing-wrap{align-self:flex-start;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);border-bottom-left-radius:3px;padding:.6rem .95rem}
+.chat-typing{display:flex;gap:4px;align-items:center;height:16px}
+.chat-typing span{width:5px;height:5px;border-radius:50%;background:var(--muted2);animation:typ 1.2s infinite}
+.chat-typing span:nth-child(2){animation-delay:.2s} .chat-typing span:nth-child(3){animation-delay:.4s}
+@keyframes typ{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+.bot-input-area{padding:.85rem 1rem;border-top:1px solid var(--border);display:flex;gap:.6rem;background:var(--surface2);align-items:center}
+.bot-text-input{flex:1;background:var(--surface);border:1px solid var(--border2);color:var(--text);font-family:'DM Sans',sans-serif;font-size:1rem;padding:.65rem .85rem;border-radius:var(--r);outline:none;transition:border-color .2s;-webkit-appearance:none;appearance:none;min-height:44px}
+.bot-text-input:focus{border-color:var(--border-red)}
+.bot-text-input::placeholder{color:var(--muted2)}
+.bot-text-input:disabled{opacity:.4;cursor:not-allowed}
+.bot-send-btn{background:var(--red);border:none;color:#fff;width:44px;height:44px;min-width:44px;border-radius:var(--r);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s;font-size:1.1rem;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.bot-send-btn:hover,.bot-send-btn:active{background:var(--red2)}
+.bot-send-btn:disabled{background:var(--surface3);color:var(--muted2);cursor:not-allowed}
+.bot-footer{padding:.5rem 1rem;display:flex;justify-content:flex-end}
+.chat-restart{background:none;border:none;color:var(--muted2);font-size:.73rem;cursor:pointer;font-family:'DM Sans',sans-serif;transition:color .2s}
+.chat-restart:hover{color:var(--muted)}
+
+/* Value added */
+.value-added-box{display:flex;flex-direction:column;gap:1.25rem}
+.va-title{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.04em;color:var(--text);line-height:1.1}
+.va-sub{font-size:.83rem;color:var(--muted);line-height:1.65}
+.stages-track{display:flex;flex-direction:column;gap:0;position:relative}
+.stages-track::before{content:'';position:absolute;left:10px;top:20px;bottom:20px;width:1px;background:var(--border2)}
+.stage-item{display:flex;align-items:flex-start;gap:.85rem;padding:.6rem 0;position:relative;z-index:1}
+.stage-icon{width:22px;height:22px;border-radius:50%;background:var(--surface2);border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:.7rem;flex-shrink:0;transition:all .35s}
+.stage-icon.active{background:var(--red);border-color:var(--red2);box-shadow:0 0 10px rgba(200,30,30,0.5)}
+.stage-icon.done{background:var(--red-bg);border-color:var(--border-red)}
+.stage-icon.done::after{content:'✓';font-size:.65rem;color:var(--red2);font-weight:700}
+.stage-text strong{color:var(--text);font-weight:600;display:block;font-size:.85rem}
+.stage-text span{color:var(--muted);font-size:.78rem}
+.vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.vs-card{border-radius:var(--r);padding:1rem 1.1rem}
+.vs-card.bad{background:rgba(255,60,60,.05);border:1px solid rgba(255,60,60,.15)}
+.vs-card.good{background:rgba(61,220,132,.05);border:1px solid rgba(61,220,132,.15)}
+.vs-label{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.6rem}
+.vs-card.bad .vs-label{color:#ff6060}
+.vs-card.good .vs-label{color:var(--green)}
+.vs-card ul{list-style:none;display:flex;flex-direction:column;gap:.35rem}
+.vs-card ul li{font-size:.78rem;color:var(--muted);display:flex;gap:.4rem;line-height:1.4}
+
+/* ── LO QUE INCLUYE (modules) ── */
+.modules-bg{background:linear-gradient(180deg,transparent,rgba(200,30,30,0.04) 50%,transparent);padding:6rem 0}
+.modules-inner{max-width:1080px;margin:0 auto;padding:0 2rem}
+.modules-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3rem}
+.module-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rlg);padding:1.75rem;display:flex;flex-direction:column;gap:.85rem;transition:border-color .3s,transform .2s;cursor:default;position:relative;overflow:hidden}
+.module-card:hover{border-color:var(--border-red);transform:translateY(-2px)}
+.module-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--red2),transparent);opacity:0;transition:opacity .3s}
+.module-card:hover::after{opacity:1}
+.mc-icon{width:44px;height:44px;border-radius:var(--rlg);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.mc-icon.red{background:var(--red-bg);border:1px solid var(--border-red)}
+.mc-icon.blue{background:var(--blue-bg);border:1px solid var(--blue-border)}
+.mc-icon.green{background:var(--green-bg);border:1px solid var(--green-border)}
+.mc-icon.purple{background:var(--purple-bg);border:1px solid var(--purple-border)}
+.mc-icon.warn{background:var(--warn-bg);border:1px solid var(--warn-border)}
+.mc-title{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:.05em;color:var(--text)}
+.mc-desc{font-size:.82rem;color:var(--muted);line-height:1.65;flex:1}
+.mc-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.25rem}
+.mc-tag{font-size:.68rem;font-weight:600;letter-spacing:.04em;padding:.2rem .6rem;border-radius:999px}
+.mc-tag.red{background:var(--red-bg);border:1px solid var(--border-red);color:var(--red2)}
+.mc-tag.blue{background:var(--blue-bg);border:1px solid var(--blue-border);color:var(--blue)}
+.mc-tag.green{background:var(--green-bg);border:1px solid var(--green-border);color:var(--green)}
+.mc-tag.purple{background:var(--purple-bg);border:1px solid var(--purple-border);color:var(--purple)}
+.mc-tag.warn{background:var(--warn-bg);border:1px solid var(--warn-border);color:var(--warn)}
+/* wide card (spans 2 cols) */
+.module-card.wide{grid-column:span 2}
+.wide-inner{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+
+/* ── REVIEW SECTION ── */
+.review-layout{display:grid;grid-template-columns:380px 1fr;gap:2rem;margin-top:3rem;align-items:start}
+.review-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rlg);overflow:hidden}
+.review-card-header{background:var(--surface2);border-bottom:1px solid var(--border);padding:1.1rem 1.5rem;display:flex;align-items:center;gap:.75rem}
+.review-card-icon{width:34px;height:34px;border-radius:50%;background:var(--red-bg);border:1px solid var(--border-red);display:flex;align-items:center;justify-content:center;font-size:.95rem}
+.review-card-title{font-weight:600;font-size:.88rem}
+.review-card-sub{font-size:.73rem;color:var(--muted)}
+.review-card-body{padding:1.5rem;text-align:center}
+.stars-row{display:flex;justify-content:center;gap:6px;margin-bottom:1rem}
+.star-btn{font-size:2rem;background:none;border:none;cursor:pointer;color:#2a1515;transition:color .15s,transform .1s;line-height:1;padding:1px}
+.star-btn.lit{color:#e09020}
+.star-btn:hover{transform:scale(1.18)}
+.rev-panel{display:none;animation:msgIn .3s ease;text-align:left}
+.rev-panel.show{display:block}
+.complaint-box{background:var(--surface2);border:1px solid rgba(255,60,60,.2);border-radius:var(--r);padding:1.1rem;margin-bottom:.85rem}
+.cb-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.85rem}
+.cb-icon{width:30px;height:30px;border-radius:50%;background:rgba(255,60,60,.1);border:1px solid rgba(255,60,60,.25);display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0}
+.cb-title{font-size:.88rem;font-weight:600;color:var(--text)}
+.cb-sub{font-size:.73rem;color:var(--muted)}
+.cb-textarea{width:100%;background:var(--surface);border:1px solid var(--border2);color:var(--text);font-family:'DM Sans',sans-serif;font-size:.83rem;padding:.6rem .8rem;border-radius:var(--r);resize:none;min-height:68px;outline:none;transition:border-color .2s}
+.cb-textarea:focus{border-color:rgba(255,60,60,.4)}
+.cb-send{margin-top:.6rem;width:100%;background:none;border:1px solid rgba(255,60,60,.3);color:#ff8080;font-family:'DM Sans',sans-serif;font-size:.83rem;padding:.5rem;border-radius:var(--r);cursor:pointer;transition:all .2s}
+.cb-send:hover{background:rgba(255,60,60,.08)}
+.internal-note{background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:var(--r);padding:.75rem .9rem;font-size:.75rem;color:var(--warn);display:flex;gap:.5rem;align-items:flex-start;line-height:1.5}
+.google-box{background:var(--surface2);border:1px solid var(--green-border);border-radius:var(--r);padding:1.1rem;margin-bottom:.85rem}
+.gb-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.75rem}
+.gb-icon{width:30px;height:30px;border-radius:50%;background:var(--green-bg);border:1px solid var(--green-border);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.gb-title{font-size:.88rem;font-weight:600;color:var(--text)}
+.gb-sub{font-size:.73rem;color:var(--muted)}
+.google-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:.6rem;background:none;border:1px solid var(--green-border);color:var(--green);font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:500;padding:.6rem;border-radius:var(--r);cursor:pointer;transition:all .2s;margin-top:.4rem}
+.google-btn:hover{background:var(--green-bg)}
+.public-note{background:var(--green-bg);border:1px solid var(--green-border);border-radius:var(--r);padding:.75rem .9rem;font-size:.75rem;color:var(--green);display:flex;gap:.5rem;align-items:flex-start;line-height:1.5}
+.rev-reset{background:none;border:none;color:var(--muted2);font-size:.75rem;cursor:pointer;margin-top:.85rem;font-family:'DM Sans',sans-serif;transition:color .2s;display:block;width:100%;text-align:center}
+.rev-reset:hover{color:var(--muted)}
+.compare-stack{display:flex;flex-direction:column;gap:1.25rem}
+.cmp-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rlg);padding:1.5rem;transition:border-color .3s}
+.cmp-card.hi{border-color:var(--border-red)}
+.cmp-label{font-size:.67rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.6rem}
+.cmp-card:not(.hi) .cmp-label{color:#ff6060}
+.cmp-card.hi .cmp-label{color:var(--red2)}
+.cmp-stars{display:flex;gap:3px;align-items:center;margin-bottom:.5rem}
+.cmp-text{font-size:.82rem;color:var(--muted);line-height:1.6}
+.why-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--rlg);padding:1.5rem}
+.why-title{font-size:.67rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red2);margin-bottom:.85rem}
+.why-item{display:flex;gap:.6rem;font-size:.82rem;color:var(--muted);line-height:1.55;margin-bottom:.5rem}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--border);padding:2rem;text-align:center;color:var(--muted2);font-size:.78rem;position:relative}
+footer::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--red),transparent)}
+
+/* ── ADMIN ── */
+.admin-overlay{display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,0.92);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:1rem}
+.admin-overlay.open{display:flex}
+.admin-modal{background:var(--surface);border:1px solid var(--border2);border-radius:var(--rlg);width:100%;max-width:720px;max-height:90vh;overflow-y:auto}
+.admin-header{padding:1.1rem 1.5rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--surface);z-index:1}
+.admin-header h2{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.06em;color:var(--text)}
+.admin-close{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.2rem;line-height:1;transition:color .2s}
+.admin-close:hover{color:var(--text)}
+.admin-body{padding:1.5rem;display:flex;flex-direction:column;gap:1.75rem}
+.admin-s-title{font-size:.67rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red2);margin-bottom:.75rem;padding-bottom:.45rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.5rem}
+.admin-s-title::before{content:'';display:inline-block;width:12px;height:2px;background:var(--red2)}
+.field-group{display:flex;flex-direction:column;gap:.3rem}
+.field-label{font-size:.78rem;color:var(--muted)}
+.field-input{background:var(--surface2);border:1px solid var(--border2);color:var(--text);font-family:'DM Sans',sans-serif;font-size:.85rem;padding:.55rem .8rem;border-radius:var(--r);outline:none;transition:border-color .2s;width:100%}
+.field-input:focus{border-color:var(--border-red)}
+.field-textarea{min-height:70px;resize:vertical}
+.fields-row{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.plague-list{display:flex;flex-direction:column;gap:.5rem}
+.plague-item{display:grid;grid-template-columns:1.6fr 1fr 1fr auto;gap:.45rem;align-items:center}
+.btn-rm{background:none;border:1px solid rgba(255,60,60,.25);color:#ff7070;padding:.38rem .6rem;border-radius:var(--r);cursor:pointer;font-size:.75rem;transition:all .2s}
+.btn-rm:hover{background:rgba(255,60,60,.08)}
+.btn-add-row{background:none;border:1px dashed var(--border2);color:var(--muted);padding:.45rem .9rem;border-radius:var(--r);cursor:pointer;font-size:.82rem;font-family:'DM Sans',sans-serif;transition:all .2s;margin-top:.2rem}
+.btn-add-row:hover{border-color:var(--border-red);color:var(--red2)}
+.admin-save{background:var(--red);color:#fff;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.1em;padding:.85rem 2rem;border-radius:var(--r);border:none;cursor:pointer;width:100%;transition:background .2s}
+.admin-save:hover{background:var(--red2)}
+.save-toast{display:none;text-align:center;font-size:.82rem;color:var(--green);margin-top:-.75rem}
+.save-toast.show{display:block;animation:msgIn .3s ease}
+.pw-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem 1.5rem;gap:1rem;text-align:center}
+.pw-screen h3{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:.06em}
+.pw-screen p{font-size:.85rem;color:var(--muted)}
+.pw-row{display:flex;gap:.5rem;width:100%;max-width:300px}
+.pw-row input{flex:1}
+.pw-error{font-size:.78rem;color:#ff7070;display:none}
+.pw-error.show{display:block}
+
+@media(max-width:900px){
+  .modules-grid{grid-template-columns:1fr 1fr}
+  .module-card.wide{grid-column:span 2}
+}
+@media(max-width:700px){
+  .how-grid,.demo-layout,.review-layout,.vs-grid,.custom-banner-inner,.wide-inner{grid-template-columns:1fr}
+  .modules-grid{grid-template-columns:1fr}
+  .module-card.wide{grid-column:span 1}
+  .plague-item{grid-template-columns:1fr 1fr}
+  .plague-item>:nth-child(3){grid-column:span 2}
+  .fields-row{grid-template-columns:1fr}
+  nav{padding:.9rem 1.25rem}
+  .nav-links{display:none}
+  .hero-stats{flex-wrap:wrap}
+  .hero-stat:first-child{border-radius:var(--r) var(--r) 0 0}
+  .hero-stat:last-child{border-radius:0 0 var(--r) var(--r)}
+  /* Mobile bot fixes */
+  .bot-section{position:relative !important;top:auto !important}
+  .bot-chat{max-height:280px}
+  .bot-input-area{position:relative;z-index:10;padding:.75rem}
+  .demo-layout{gap:1.25rem}
+  .star-btn{font-size:2.4rem;padding:4px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo-wrap">
+    <!-- Scalead logo: square frame with diagonal cuts through white shape (faithful to brand) -->
+    <svg width="34" height="34" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="100" height="100" rx="16" fill="#b01515"/>
+      <rect width="100" height="100" rx="16" fill="url(#rg)"/>
+      <defs>
+        <radialGradient id="rg" cx="30%" cy="30%" r="80%">
+          <stop offset="0%" stop-color="#e02020"/>
+          <stop offset="100%" stop-color="#6a0000"/>
+        </radialGradient>
+      </defs>
+      <!-- White shape: large angular form like the logo mark -->
+      <!-- Left upright block (like left leg of the mark) -->
+      <polygon points="18,18 42,18 42,82 18,82" fill="white"/>
+      <!-- Right upright block (like right leg) -->
+      <polygon points="58,18 82,18 82,82 58,82" fill="white"/>
+      <!-- Diagonal slash cut 1 (removes part of both blocks + connects them) -->
+      <polygon points="18,18 82,18 82,38 18,58" fill="#b01515"/>
+      <polygon points="18,18 82,18 82,38 18,58" fill="url(#rg)"/>
+      <!-- Diagonal slash cut 2 -->
+      <polygon points="18,42 82,22 82,42 18,62" fill="#b01515"/>
+      <polygon points="18,42 82,22 82,42 18,62" fill="url(#rg)"/>
+    </svg>
+    <span class="nav-brand">SCALEAD</span>
+  </div>
+  <div class="nav-links">
+    <a href="#como-funciona">Metodología</a>
+    <a href="#demo-bot">Demo</a>
+    <a href="#incluye">Incluye</a>
+    <a href="#resenas">Reseñas</a>
+  </div>
+  <button class="nav-admin-btn" onclick="openAdmin()">⚙ PANEL</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-radial"></div>
+  <div class="hero-radial2"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span class="hero-eyebrow-dot"></span>Metodología para fumigadoras</div>
+    <h1>AUTOMATIZA.<br><em>CRECE.</em><br>ESCALA.</h1>
+    <p class="hero-sub" id="hero-sub">Scalead combina automatización inteligente y crecimiento orgánico para que tu empresa de fumigación trabaje sola mientras tú te enfocas en lo que importa.</p>
+    <div class="hero-ctas">
+      <a href="#demo-bot" class="btn-red">Ver demo del bot →</a>
+      <a href="#incluye" class="btn-outline">Lo que incluye</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="stat-num"><span>0</span></div><div class="stat-label">Mensajes manuales</div></div>
+      <div class="hero-stat"><div class="stat-num">100<span>%</span></div><div class="stat-label">Datos pre-capturados</div></div>
+      <div class="hero-stat"><div class="stat-num">4–<span>5★</span></div><div class="stat-label">Solo éstas a Google</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CÓMO FUNCIONA -->
+<div class="section-wrap" id="como-funciona">
+  <div class="s-label">La metodología</div>
+  <h2 class="s-title" id="how-title">DOS PILARES.<br><em>UN</em> SISTEMA.</h2>
+  <p class="s-sub" id="how-sub">Diseñado para reducir trabajo manual y multiplicar tu reputación en línea de forma automática.</p>
+  <div class="divider" style="margin-top:2.5rem"></div>
+  <div class="how-grid">
+    <div class="pillar-card">
+      <span class="pillar-tag">Pilar 01</span>
+      <div class="pillar-title" id="p1-title">AUTOMATIZACIONES</div>
+      <p class="pillar-desc" id="p1-desc">Tu negocio cotizando, agendando y recordando citas — sin que nadie lo opere manualmente.</p>
+      <ul class="steps-list">
+        <li><div class="step-dot">1</div><span>El cliente escribe un número — el bot lo guía por inmueble, plaga y tamaño</span></li>
+        <li><div class="step-dot">2</div><span>Recibe precio al instante con recomendaciones específicas para su plaga</span></li>
+        <li><div class="step-dot">3</div><span>Comparte nombre, dirección y pin de ubicación para agendar</span></li>
+        <li><div class="step-dot">4</div><span>Tu encargado recibe notificación interna y solo confirma la hora</span></li>
+        <li><div class="step-dot">5</div><span>Recordatorios automáticos 24h y 2h antes del servicio</span></li>
+      </ul>
+    </div>
+    <div class="pillar-card">
+      <span class="pillar-tag">Pilar 02</span>
+      <div class="pillar-title" id="p2-title">CRECIMIENTO ORGÁNICO</div>
+      <p class="pillar-desc" id="p2-desc">Cada servicio finalizado es una oportunidad de mejorar tu reputación en Google.</p>
+      <ul class="steps-list">
+        <li><div class="step-dot">1</div><span>Al terminar el servicio, se envía plantilla de calificación automáticamente</span></li>
+        <li><div class="step-dot">2</div><span>1–3 estrellas: formulario interno — la queja solo la ve tu equipo</span></li>
+        <li><div class="step-dot">3</div><span>4–5 estrellas: redirección directa a Google Reseñas públicas</span></li>
+        <li><div class="step-dot">4</div><span>Tu calificación sube de forma constante y protegida</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- BOT DEMO -->
+<div class="section-wrap" id="demo-bot" style="padding-top:1rem">
+  <div class="s-label">Experiencia interactiva</div>
+  <h2 class="s-title">ASÍ VE TU<br>CLIENTE EL <em>BOT</em></h2>
+  <p class="s-sub" id="bot-demo-sub">Escribe el número de tu opción como lo haría tu cliente — igual que en WhatsApp.</p>
+
+  <!-- PERSONALIZACIÓN BANNER -->
+  <div class="custom-banner" style="margin-top:2.5rem">
+    <div class="custom-banner-inner">
+      <div class="cb-left">
+        <div class="custom-tag"><span class="custom-tag-dot"></span>100% Personalizable</div>
+        <h3 style="margin-top:.85rem">CADA MENSAJE<br>ES <em>TUYO</em></h3>
+        <p>Tú decides exactamente qué lee tu cliente en cada paso del bot — desde el saludo hasta el cierre. Los precios, las plagas, las opciones de tamaño, las recomendaciones y el mensaje de cita son configurados por la empresa fumigadora desde el panel de administración.</p>
+        <p style="font-size:.82rem;color:var(--muted2);margin-top:.25rem">Así, cada empresa que adopta Scalead tiene un bot que habla con su propia voz, sus propios precios y sus propias reglas.</p>
+      </div>
+      <div class="cb-right">
+        <div class="custom-item"><div class="ci-icon">👋</div><div class="ci-text"><strong>Mensaje de bienvenida</strong><span>Tono, nombre del bot, presentación inicial</span></div><div class="ci-badge">Editable</div></div>
+        <div class="custom-item"><div class="ci-icon">🏠</div><div class="ci-text"><strong>Tipos de inmueble</strong><span>Agrega, quita o renombra opciones</span></div><div class="ci-badge">Editable</div></div>
+        <div class="custom-item"><div class="ci-icon">🦟</div><div class="ci-text"><strong>Catálogo de plagas</strong><span>Cuántas plagas y cómo las nombra</span></div><div class="ci-badge">Editable</div></div>
+        <div class="custom-item"><div class="ci-icon">📐</div><div class="ci-text"><strong>Criterio de tamaño</strong><span>Por habitaciones, m² o lo que uses</span></div><div class="ci-badge">Editable</div></div>
+        <div class="custom-item"><div class="ci-icon">💰</div><div class="ci-text"><strong>Precios por plaga e inmueble</strong><span>Casa y comercio/industria por separado</span></div><div class="ci-badge">Editable</div></div>
+        <div class="custom-item"><div class="ci-icon">📋</div><div class="ci-text"><strong>Recomendaciones por plaga</strong><span>Instrucciones específicas para cada caso</span></div><div class="ci-badge">Editable</div></div>
+        <div class="custom-item"><div class="ci-icon">📆</div><div class="ci-text"><strong>Mensaje de cierre / cita</strong><span>Qué datos pides y cómo los solicitas</span></div><div class="ci-badge">Editable</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-layout">
+    <!-- Value added LEFT -->
+    <div class="value-added-box">
+      <div>
+        <div class="va-title">ETAPAS CAPTURADAS<br>AUTOMÁTICAMENTE</div>
+        <p class="va-sub" style="margin-top:.5rem">Cada número que escribe el cliente avanza el proceso. Tu encargado nunca tiene que preguntar nada.</p>
+      </div>
+      <div class="stages-track" id="stages-track">
+        <div class="stage-item"><div class="stage-icon" id="si-0">📍</div><div class="stage-text"><strong>Tipo de inmueble</strong><span>Casa, negocio o industria</span></div></div>
+        <div class="stage-item"><div class="stage-icon" id="si-1">🦟</div><div class="stage-text"><strong>Tipo de plaga</strong><span>6 opciones con número</span></div></div>
+        <div class="stage-item"><div class="stage-icon" id="si-2">📐</div><div class="stage-text"><strong>Dimensiones</strong><span>Habitaciones o metros²</span></div></div>
+        <div class="stage-item"><div class="stage-icon" id="si-3">💰</div><div class="stage-text"><strong>Precio entregado</strong><span>Automático + recomendaciones</span></div></div>
+        <div class="stage-item"><div class="stage-icon" id="si-4">📋</div><div class="stage-text"><strong>Datos de cita</strong><span>Nombre, dirección, ubicación</span></div></div>
+      </div>
+      <div class="divider"></div>
+      <div class="vs-grid">
+        <div class="vs-card bad">
+          <div class="vs-label">❌ Sin bot</div>
+          <ul>
+            <li><span>•</span><span>Preguntas manuales olvidadas</span></li>
+            <li><span>•</span><span>Cliente espera y se "enfría"</span></li>
+            <li><span>•</span><span>Leads que no convierten</span></li>
+            <li><span>•</span><span>Datos incompletos al agendar</span></li>
+          </ul>
+        </div>
+        <div class="vs-card good">
+          <div class="vs-label">✅ Con Scalead</div>
+          <ul>
+            <li><span>•</span><span>Respuesta inmediata 24/7</span></li>
+            <li><span>•</span><span>Cliente siempre caliente</span></li>
+            <li><span>•</span><span>Toda la info ya lista</span></li>
+            <li><span>•</span><span>Solo confirmar la hora</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bot RIGHT -->
+    <div class="bot-section">
+      <div class="bot-header">
+        <div class="bot-avatar">🐛</div>
+        <div class="bot-info">
+          <div class="bot-name" id="bot-name-display">Asistente Scalead</div>
+          <div class="bot-status">En línea</div>
+        </div>
+      </div>
+      <div class="bot-chat" id="bot-chat"></div>
+      <div class="bot-input-area">
+        <input type="text" inputmode="numeric" class="bot-text-input" id="bot-input" placeholder="Escribe tu número aquí…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter'){event.preventDefault();sendBotMsg();}">
+        <button class="bot-send-btn" id="bot-send-btn" onclick="sendBotMsg()" ontouchend="event.preventDefault();sendBotMsg();">→</button>
+      </div>
+      <div class="bot-footer">
+        <button class="chat-restart" id="chat-restart" style="display:none" onclick="restartBot()">↺ Reiniciar demo</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LO QUE INCLUYE SCALEAD -->
+<div class="modules-bg" id="incluye">
+  <div class="modules-inner">
+    <div class="s-label">Ecosistema completo</div>
+    <h2 class="s-title">TODO LO QUE<br><em>INCLUYE</em> SCALEAD</h2>
+    <p class="s-sub">Más allá del bot y las reseñas — una plataforma completa para operar, crecer y retener clientes.</p>
+
+    <div class="modules-grid">
+
+      <!-- Bot de cotización -->
+      <div class="module-card">
+        <div class="mc-icon red">🤖</div>
+        <div class="mc-title">BOT DE COTIZACIÓN</div>
+        <p class="mc-desc">Atiende, cotiza y captura datos de nuevos clientes automáticamente, las 24 horas, sin intervención manual. Cada mensaje, precio y recomendación es personalizable por la empresa.</p>
+        <div class="mc-tags"><span class="mc-tag red">WhatsApp</span><span class="mc-tag red">24/7</span><span class="mc-tag red">Personalizable</span></div>
+      </div>
+
+      <!-- Clientes recurrentes -->
+      <div class="module-card">
+        <div class="mc-icon warn">🔄</div>
+        <div class="mc-title">CLIENTES RECURRENTES</div>
+        <p class="mc-desc">Los clientes con servicio mensual o periódico se identifican y se les envía un recordatorio automático según el intervalo que defina la empresa — 30, 60, 90 días o el que necesiten. Cero seguimiento manual.</p>
+        <div class="mc-tags"><span class="mc-tag warn">Mensual</span><span class="mc-tag warn">Automatizado</span><span class="mc-tag warn">Configurable</span></div>
+      </div>
+
+      <!-- Recordatorios -->
+      <div class="module-card">
+        <div class="mc-icon blue">⏰</div>
+        <div class="mc-title">RECORDATORIOS DE CITA</div>
+        <p class="mc-desc">El sistema envía mensajes automáticos al cliente antes de su servicio: 24 horas antes, 2 horas antes, y el que la empresa decida agregar. Reduces cancelaciones y "no shows" sin hacer nada.</p>
+        <div class="mc-tags"><span class="mc-tag blue">-24h</span><span class="mc-tag blue">-2h</span><span class="mc-tag blue">Automático</span></div>
+      </div>
+
+      <!-- Canales unificados (wide) -->
+      <div class="module-card wide">
+        <div class="wide-inner">
+          <div>
+            <div class="mc-icon blue" style="margin-bottom:.85rem">📡</div>
+            <div class="mc-title">CANALES UNIFICADOS</div>
+            <p class="mc-desc">WhatsApp, Facebook e Instagram en un solo lugar. Todos los mensajes que llegan por cualquier canal aparecen en una sola bandeja de entrada. Tu equipo responde desde un único panel, sin saltar entre apps ni perder ningún cliente.</p>
+            <div class="mc-tags" style="margin-top:.85rem"><span class="mc-tag blue">WhatsApp</span><span class="mc-tag blue">Facebook</span><span class="mc-tag blue">Instagram</span><span class="mc-tag blue">Bandeja única</span></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:.7rem;justify-content:center">
+            <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:.85rem 1rem;display:flex;align-items:center;gap:.75rem">
+              <span style="font-size:1.2rem">💬</span>
+              <div><div style="font-size:.82rem;font-weight:600;color:var(--text)">WhatsApp Business</div><div style="font-size:.72rem;color:var(--muted)">Cotizaciones y agendas</div></div>
+              <div style="margin-left:auto;width:8px;height:8px;border-radius:50%;background:var(--green)"></div>
+            </div>
+            <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:.85rem 1rem;display:flex;align-items:center;gap:.75rem">
+              <span style="font-size:1.2rem">📘</span>
+              <div><div style="font-size:.82rem;font-weight:600;color:var(--text)">Facebook Messenger</div><div style="font-size:.72rem;color:var(--muted)">Mensajes directos de FB</div></div>
+              <div style="margin-left:auto;width:8px;height:8px;border-radius:50%;background:var(--green)"></div>
+            </div>
+            <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:.85rem 1rem;display:flex;align-items:center;gap:.75rem">
+              <span style="font-size:1.2rem">📸</span>
+              <div><div style="font-size:.82rem;font-weight:600;color:var(--text)">Instagram DM</div><div style="font-size:.72rem;color:var(--muted)">Mensajes directos de IG</div></div>
+              <div style="margin-left:auto;width:8px;height:8px;border-radius:50%;background:var(--green)"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calendario -->
+      <div class="module-card">
+        <div class="mc-icon green">📅</div>
+        <div class="mc-title">CALENDARIO DE CITAS</div>
+        <p class="mc-desc">Sección de calendario dentro de la plataforma. El encargado ve disponibilidad en tiempo real y asigna la cita con un clic. Sin hojas, sin notas en papel, sin confusiones de agenda.</p>
+        <div class="mc-tags"><span class="mc-tag green">Visual</span><span class="mc-tag green">Tiempo real</span><span class="mc-tag green">Por equipo</span></div>
+      </div>
+
+      <!-- Contactos / Base de datos -->
+      <div class="module-card">
+        <div class="mc-icon purple">👥</div>
+        <div class="mc-title">BASE DE CONTACTOS</div>
+        <p class="mc-desc">Cada cliente nuevo que manda mensaje queda automáticamente en una base de datos con su información básica. Nombre, teléfono, canal de origen y fecha. Una cartera de clientes que crece sola.</p>
+        <div class="mc-tags"><span class="mc-tag purple">Auto-registro</span><span class="mc-tag purple">Historial</span><span class="mc-tag purple">Exportable</span></div>
+      </div>
+
+      <!-- Oportunidades (wide) -->
+      <div class="module-card wide">
+        <div class="wide-inner">
+          <div>
+            <div class="mc-icon warn" style="margin-bottom:.85rem">🎯</div>
+            <div class="mc-title">SECCIÓN DE OPORTUNIDADES</div>
+            <p class="mc-desc">Cada cliente pasa por etapas definidas desde el primer mensaje hasta el servicio completado. Esta sección muestra en qué etapa está cada cliente en tiempo real — y más importante: en cuáles etapas los clientes se quedan atascados o tardan más en responder.</p>
+            <p class="mc-desc" style="margin-top:.75rem">Identifica rápido dónde se pierde más negocio y ajusta el proceso para mejorar continuamente.</p>
+            <div class="mc-tags" style="margin-top:.85rem"><span class="mc-tag warn">Embudo visual</span><span class="mc-tag warn">Cuellos de botella</span><span class="mc-tag warn">Mejora continua</span></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:.5rem;justify-content:center">
+            <div style="font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--warn);margin-bottom:.25rem">Ejemplo de etapas</div>
+            <div style="display:flex;flex-direction:column;gap:.4rem">
+              <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:.65rem .9rem;display:flex;justify-content:space-between;align-items:center"><span style="font-size:.82rem;color:var(--text)">1. Primer contacto</span><span style="font-size:.72rem;background:var(--blue-bg);border:1px solid var(--blue-border);color:var(--blue);padding:.15rem .55rem;border-radius:999px">12 clientes</span></div>
+              <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:.65rem .9rem;display:flex;justify-content:space-between;align-items:center"><span style="font-size:.82rem;color:var(--text)">2. Cotización enviada</span><span style="font-size:.72rem;background:var(--blue-bg);border:1px solid var(--blue-border);color:var(--blue);padding:.15rem .55rem;border-radius:999px">8 clientes</span></div>
+              <div style="background:rgba(224,144,32,0.08);border:1px solid var(--warn-border);border-radius:var(--r);padding:.65rem .9rem;display:flex;justify-content:space-between;align-items:center"><span style="font-size:.82rem;color:var(--text)">3. Esperando confirmación</span><span style="font-size:.72rem;background:var(--warn-bg);border:1px solid var(--warn-border);color:var(--warn);padding:.15rem .55rem;border-radius:999px">⚠ 5 atascados</span></div>
+              <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:.65rem .9rem;display:flex;justify-content:space-between;align-items:center"><span style="font-size:.82rem;color:var(--text)">4. Cita agendada</span><span style="font-size:.72rem;background:var(--green-bg);border:1px solid var(--green-border);color:var(--green);padding:.15rem .55rem;border-radius:999px">3 listos</span></div>
+              <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:.65rem .9rem;display:flex;justify-content:space-between;align-items:center"><span style="font-size:.82rem;color:var(--text)">5. Servicio completado</span><span style="font-size:.72rem;background:var(--green-bg);border:1px solid var(--green-border);color:var(--green);padding:.15rem .55rem;border-radius:999px">2 este mes</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- RESEÑAS -->
+<div class="section-wrap" id="resenas" style="padding-top:2rem">
+  <div class="s-label">Pilar 2 — en vivo</div>
+  <h2 class="s-title">EL FILTRO QUE<br>PROTEGE TU <em>REPUTACIÓN</em></h2>
+  <p class="s-sub">Pruébalo: pon una calificación y mira exactamente qué le pasa a cada tipo de reseña.</p>
+  <div class="review-layout">
+    <div class="review-card">
+      <div class="review-card-header">
+        <div class="review-card-icon">⭐</div>
+        <div><div class="review-card-title">¿Cómo calificarías el servicio?</div><div class="review-card-sub">Toca una estrella para ver el flujo</div></div>
+      </div>
+      <div class="review-card-body">
+        <div class="stars-row" id="demo-stars"></div>
+        <div class="rev-panel" id="rev-bad">
+          <div class="complaint-box">
+            <div class="cb-head"><div class="cb-icon">😕</div><div><div class="cb-title">Queremos mejorar</div><div class="cb-sub">Tu queja llega solo al equipo — no es pública</div></div></div>
+            <textarea class="cb-textarea" placeholder="¿Qué salió mal? Cuéntanos con detalle…"></textarea>
+            <button class="cb-send">Enviar comentario interno</button>
+          </div>
+          <div class="internal-note"><span>🔒</span><span><strong>Nota para el dueño:</strong> estas reseñas negativas se trabajan de forma interna. Tu equipo recibe la queja, la atiende y mejora el servicio — sin dañar tu reputación pública en Google.</span></div>
+          <button class="rev-reset" onclick="resetReview()">← Volver</button>
+        </div>
+        <div class="rev-panel" id="rev-good">
+          <div class="google-box">
+            <div class="gb-head"><div class="gb-icon">✅</div><div><div class="gb-title">¡Gracias por tu calificación!</div><div class="gb-sub">Tu experiencia positiva ayuda a que más personas nos encuentren</div></div></div>
+            <button class="google-btn"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>Compartir mi reseña en Google →</button>
+          </div>
+          <div class="public-note"><span>📈</span><span><strong>Así crece tu calificación:</strong> solo las reseñas de 4–5★ llegan a Google. Cada servicio bien hecho suma un punto más a tu perfil público.</span></div>
+          <button class="rev-reset" onclick="resetReview()">← Volver</button>
+        </div>
+      </div>
+    </div>
+    <div class="compare-stack">
+      <div class="cmp-card"><div class="cmp-label">❌ Sin Scalead</div><div class="cmp-stars"><span style="color:#e09020">★★★</span><span style="color:#2a1515">★★</span><span style="font-size:.78rem;color:var(--muted);margin-left:.4rem">3.1 promedio</span></div><p class="cmp-text">Las quejas y los elogios van al mismo lugar. Una reseña negativa baja tu promedio sin que puedas intervenir.</p></div>
+      <div class="cmp-card hi"><div class="cmp-label">✅ Con Scalead</div><div class="cmp-stars"><span style="color:#e09020">★★★★★</span><span style="font-size:.78rem;color:var(--muted);margin-left:.4rem">4.8 promedio</span></div><p class="cmp-text">Las quejas se capturan internamente. Solo los clientes satisfechos llegan a Google. Tu calificación sube sola, de forma constante y protegida.</p></div>
+      <div class="why-box">
+        <div class="why-title">¿Por qué importa la calificación?</div>
+        <div class="why-item"><span>🔍</span><span>El 87% de los consumidores lee reseñas antes de contratar un servicio local</span></div>
+        <div class="why-item"><span>⭐</span><span>Pasar de 3.1 a 4.8 estrellas puede duplicar las llamadas que recibes</span></div>
+        <div class="why-item"><span>📱</span><span>Google posiciona mejor a negocios con más reseñas positivas recientes</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div style="display:flex;align-items:center;justify-content:center;gap:.75rem;margin-bottom:.5rem">
+    <svg width="22" height="22" viewBox="0 0 100 100" fill="none"><rect width="100" height="100" rx="16" fill="url(#fg)"/><defs><radialGradient id="fg" cx="30%" cy="30%" r="80%"><stop offset="0%" stop-color="#e02020"/><stop offset="100%" stop-color="#6a0000"/></radialGradient></defs><polygon points="18,18 42,18 42,82 18,82" fill="white"/><polygon points="58,18 82,18 82,82 58,82" fill="white"/><polygon points="18,18 82,18 82,38 18,58" fill="#7a0000"/><polygon points="18,42 82,22 82,42 18,62" fill="#7a0000"/></svg>
+    <span style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.08em;color:var(--text)">SCALEAD</span>
+  </div>
+  <p>Metodología para empresas de fumigación &nbsp;·&nbsp; <span style="color:var(--red2)">scalead.com</span></p>
+</footer>
+
+<!-- ADMIN OVERLAY -->
+<div class="admin-overlay" id="admin-overlay">
+  <div class="admin-modal">
+    <div id="pw-screen" class="pw-screen">
+      <svg width="52" height="52" viewBox="0 0 100 100" fill="none"><rect width="100" height="100" rx="18" fill="url(#pg)"/><defs><radialGradient id="pg" cx="30%" cy="30%" r="80%"><stop offset="0%" stop-color="#e02020"/><stop offset="100%" stop-color="#6a0000"/></radialGradient></defs><polygon points="18,18 42,18 42,82 18,82" fill="white"/><polygon points="58,18 82,18 82,82 58,82" fill="white"/><polygon points="18,18 82,18 82,38 18,58" fill="#7a0000"/><polygon points="18,42 82,22 82,42 18,62" fill="#7a0000"/></svg>
+      <h3>PANEL DE CONFIGURACIÓN</h3>
+      <p>Ingresa la contraseña para personalizar la microsite</p>
+      <div class="pw-row">
+        <input type="password" class="field-input" id="pw-input" placeholder="Contraseña" onkeydown="if(event.key==='Enter')checkPw()">
+        <button class="btn-red" onclick="checkPw()" style="padding:.55rem 1rem;font-size:.82rem;border-radius:var(--r)">Entrar</button>
+      </div>
+      <p class="pw-error" id="pw-error">Contraseña incorrecta</p>
+      <button onclick="closeAdmin()" style="background:none;border:none;color:var(--muted2);font-size:.78rem;cursor:pointer;margin-top:.4rem">Cancelar</button>
+    </div>
+    <div id="admin-panel" style="display:none">
+      <div class="admin-header">
+        <h2>⚙ CONFIGURACIÓN</h2>
+        <button class="admin-close" onclick="closeAdmin()">✕</button>
+      </div>
+      <div class="admin-body">
+        <div>
+          <div class="admin-s-title">Seguridad</div>
+          <div class="fields-row">
+            <div class="field-group"><label class="field-label">Contraseña actual</label><input type="password" class="field-input" id="cfg-pw-current" placeholder="••••••••"></div>
+            <div class="field-group"><label class="field-label">Nueva contraseña</label><input type="password" class="field-input" id="cfg-pw-new" placeholder="Nueva"></div>
+          </div>
+        </div>
+        <div>
+          <div class="admin-s-title">Hero</div>
+          <div class="field-group"><label class="field-label">Subtítulo principal</label><textarea class="field-input field-textarea" id="cfg-hero-sub"></textarea></div>
+        </div>
+        <div>
+          <div class="admin-s-title">Bot — mensajes y opciones</div>
+          <div class="field-group" style="margin-bottom:.7rem"><label class="field-label">Nombre del bot</label><input type="text" class="field-input" id="cfg-bot-name"></div>
+          <div class="field-group" style="margin-bottom:.7rem"><label class="field-label">Mensaje de bienvenida</label><textarea class="field-input field-textarea" id="cfg-bot-welcome"></textarea></div>
+          <div class="field-group" style="margin-bottom:.7rem"><label class="field-label">Texto antes de opciones de inmueble</label><input type="text" class="field-input" id="cfg-bot-q-property"></div>
+          <div class="field-group" style="margin-bottom:.7rem"><label class="field-label">Opciones de inmueble (una por línea)</label><textarea class="field-input field-textarea" id="cfg-bot-property-opts"></textarea></div>
+          <div class="field-group" style="margin-bottom:.7rem"><label class="field-label">Texto antes de opciones de plaga</label><input type="text" class="field-input" id="cfg-bot-q-plague"></div>
+          <div class="field-group" style="margin-bottom:.7rem"><label class="field-label">Opciones de plaga (una por línea)</label><textarea class="field-input field-textarea" id="cfg-bot-plague-opts"></textarea></div>
+          <div class="field-group" style="margin-bottom:.7rem"><label class="field-label">Texto antes de tamaño — Casa</label><input type="text" class="field-input" id="cfg-bot-q-rooms"></div>
+          <div class="field-group" style="margin-bottom:.7rem"><label class="field-label">Opciones tamaño casa (una por línea)</label><textarea class="field-input field-textarea" id="cfg-bot-rooms-opts"></textarea></div>
+          <div class="field-group" style="margin-bottom:.7rem"><label class="field-label">Texto antes de tamaño — Negocio/Industria</label><input type="text" class="field-input" id="cfg-bot-q-sqm"></div>
+          <div class="field-group" style="margin-bottom:.7rem"><label class="field-label">Opciones tamaño negocio/industria (una por línea)</label><textarea class="field-input field-textarea" id="cfg-bot-sqm-opts"></textarea></div>
+          <div class="field-group"><label class="field-label">Mensaje de cierre / solicitud de datos de cita</label><textarea class="field-input field-textarea" id="cfg-bot-closing"></textarea></div>
+        </div>
+        <div>
+          <div class="admin-s-title">Plagas y precios</div>
+          <p style="font-size:.75rem;color:var(--muted);margin-bottom:.7rem">Nombre · Precio Casa · Precio Negocio/Industria</p>
+          <div class="plague-list" id="plague-list"></div>
+          <button class="btn-add-row" onclick="addPlague()">+ Agregar plaga</button>
+        </div>
+        <div>
+          <div class="admin-s-title">Recomendaciones por plaga</div>
+          <p style="font-size:.75rem;color:var(--muted);margin-bottom:.7rem">Texto que el bot envía al cliente junto con el precio</p>
+          <div id="recommendations-list" style="display:flex;flex-direction:column;gap:.55rem"></div>
+        </div>
+        <button class="admin-save" onclick="saveConfig()">GUARDAR CAMBIOS</button>
+        <p class="save-toast" id="save-toast">✓ Cambios guardados y aplicados al bot</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let cfg = {
+  password:'scalead2024',
+  heroSub:'Scalead combina automatización inteligente y crecimiento orgánico para que tu empresa de fumigación trabaje sola mientras tú te enfocas en lo que importa.',
+  botName:'Asistente Scalead',
+  botWelcome:'👋 ¡Hola! Soy el asistente de cotización.\n\nEn menos de 2 minutos te doy el precio de tu servicio y agendamos tu cita.\n\nEscribe 1 para comenzar.',
+  botQProperty:'Favor de seleccionar con número para qué tipo de lugar es el servicio:',
+  botPropertyOpts:'1️⃣ Residencia / Casa\n2️⃣ Negocio / Comercio\n3️⃣ Industria',
+  botQPlague:'Indique por favor con un número ¿qué plaga tiene?',
+  botPlagueOpts:'1️⃣ Cucarachas de drenaje 🪳\n2️⃣ Cucarachas chicas de cocina 🪳\n3️⃣ Chinches 🛏️\n4️⃣ Moscas y/o Mosquitos 🪰\n5️⃣ Arañas y Alacranes 🕷️🦂\n6️⃣ Ratas / Ratones 🐭',
+  botQRooms:'Indique el tamaño aproximado de su residencia:',
+  botRoomsOpts:'1️⃣ Sala y comedor / 1 cuarto / 1 baño\n2️⃣ Cochera 1 auto / 2 cuartos / 2 baños\n3️⃣ Cochera 2 autos / 3 cuartos / 3 baños\n4️⃣ Cochera 2+ autos / 4 cuartos o más',
+  botQSqm:'Indique el rango de dimensiones de su negocio o industria:',
+  botSqmOpts:'1️⃣ Hasta 100 m²\n2️⃣ 101 – 300 m²\n3️⃣ 301 – 600 m²\n4️⃣ Más de 600 m²',
+  botClosing:'📆 Para programar su cita comparta por favor:\n\n👤 Nombre completo:\n🏠 Dirección:\n📍 Ubicación (pin de Google Maps):\n\n🗒️ Ya teniendo sus datos en un momento le confirmamos la hora de llegada ⏰…',
+  plaques:[
+    {name:'Cucarachas de drenaje',priceHome:450,priceComm:800},
+    {name:'Cucarachas chicas de cocina',priceHome:400,priceComm:750},
+    {name:'Chinches',priceHome:550,priceComm:950},
+    {name:'Moscas y/o Mosquitos',priceHome:380,priceComm:700},
+    {name:'Arañas y Alacranes',priceHome:500,priceComm:900},
+    {name:'Ratas / Ratones',priceHome:600,priceComm:1050},
+  ],
+  recommendations:{
+    'Cucarachas de drenaje':'Desaloja el área 2 horas. No limpies superficies tratadas por 48h. Mantén tapadas las coladeras.',
+    'Cucarachas chicas de cocina':'Retira alimentos y utensilios de cajones. Ventila 2 horas. No limpies las superficies tratadas.',
+    'Chinches':'Lava ropa de cama a 60°C antes del servicio. Desaloja la habitación mínimo 4 horas.',
+    'Moscas y/o Mosquitos':'Elimina recipientes con agua estancada. El efecto dura aprox. 30 días.',
+    'Arañas y Alacranes':'Sella grietas en paredes y puertas. Sacude calzado y ropa antes de usar.',
+    'Ratas / Ratones':'Sella grietas y huecos. Retira alimentos expuestos y basura acumulada.',
+  }
+};
+
+let step='welcome', botData={}, botBusy=false;
+function getOpts(raw){return raw.split('\n').filter(x=>x.trim());}
+
+function restartBot(){
+  document.getElementById('bot-chat').innerHTML='';
+  document.getElementById('chat-restart').style.display='none';
+  document.getElementById('bot-input').value='';
+  document.getElementById('bot-input').disabled=false;
+  document.getElementById('bot-send-btn').disabled=false;
+  step='welcome'; botData={}; botBusy=false;
+  resetStages();
+  showBotMsg(cfg.botWelcome,400);
+}
+function resetStages(){for(let i=0;i<5;i++){const el=document.getElementById('si-'+i);if(el){el.className='stage-icon';el.textContent=['📍','🦟','📐','💰','📋'][i];}}}
+function markStage(i){const el=document.getElementById('si-'+i);if(el){el.className='stage-icon done';el.textContent='';}}
+function activateStage(i){const el=document.getElementById('si-'+i);if(el)el.className='stage-icon active';}
+
+function showBotMsg(text,delay=0){
+  return new Promise(res=>{
+    botBusy=true;
+    const chat=document.getElementById('bot-chat');
+    setTimeout(()=>{
+      const t=document.createElement('div');t.className='chat-typing-wrap';
+      t.innerHTML='<div class="chat-typing"><span></span><span></span><span></span></div>';
+      chat.appendChild(t);chat.scrollTop=chat.scrollHeight;
+      setTimeout(()=>{
+        t.remove();
+        const m=document.createElement('div');m.className='chat-msg bot';
+        m.innerHTML=text.replace(/\n/g,'<br>');chat.appendChild(m);chat.scrollTop=chat.scrollHeight;
+        botBusy=false;res();
+      },900);
+    },delay);
+  });
+}
+function showUserMsg(text){
+  const chat=document.getElementById('bot-chat');
+  const m=document.createElement('div');m.className='chat-msg user';m.textContent=text;
+  chat.appendChild(m);chat.scrollTop=chat.scrollHeight;
+}
+function lockInput(){document.getElementById('bot-input').disabled=true;document.getElementById('bot-send-btn').disabled=true;}
+function unlockInput(){
+  document.getElementById('bot-input').disabled=false;
+  document.getElementById('bot-send-btn').disabled=false;
+  // Only auto-focus on desktop — on mobile this causes keyboard to jump unexpectedly
+  if(window.innerWidth>700) document.getElementById('bot-input').focus();
+}
+
+async function sendBotMsg(){
+  if(botBusy)return;
+  const input=document.getElementById('bot-input');
+  const val=input.value.trim();input.value='';
+  if(!val)return;
+  if(step==='welcome'){
+    if(val==='1'){showUserMsg('1');lockInput();activateStage(0);const t=cfg.botQProperty+'\n\n'+getOpts(cfg.botPropertyOpts).join('\n');await showBotMsg(t,300);step='property';unlockInput();}
+    else{showUserMsg(val);await showBotMsg('Escribe 1 para comenzar 😊',200);}
+    return;
+  }
+  if(step==='property'){
+    const opts=getOpts(cfg.botPropertyOpts);const idx=parseInt(val)-1;
+    if(isNaN(idx)||idx<0||idx>=opts.length){showUserMsg(val);await showBotMsg('Por favor escribe un número del 1 al '+opts.length+' 😊',200);return;}
+    showUserMsg(val);botData.propertyLabel=opts[idx].replace(/^[0-9️⃣]+\s*/,'').trim();botData.propertyIdx=idx;
+    markStage(0);activateStage(1);
+    const t=cfg.botQPlague+'\n\n'+getOpts(cfg.botPlagueOpts).join('\n');
+    lockInput();await showBotMsg(t,400);step='plague';unlockInput();return;
+  }
+  if(step==='plague'){
+    const opts=getOpts(cfg.botPlagueOpts);const idx=parseInt(val)-1;
+    if(isNaN(idx)||idx<0||idx>=opts.length){showUserMsg(val);await showBotMsg('Por favor escribe un número del 1 al '+opts.length+' 😊',200);return;}
+    showUserMsg(val);botData.plagueLabel=opts[idx].replace(/^[0-9️⃣]+\s*/,'').trim();
+    botData.plagueName=botData.plagueLabel.replace(/[^\w\sáéíóúñÁÉÍÓÚÑ\/]/gu,'').trim();
+    markStage(1);activateStage(2);
+    const isHome=botData.propertyIdx===0;
+    const t=(isHome?cfg.botQRooms:cfg.botQSqm)+'\n\n'+getOpts(isHome?cfg.botRoomsOpts:cfg.botSqmOpts).join('\n');
+    lockInput();await showBotMsg(t,400);step='size';unlockInput();return;
+  }
+  if(step==='size'){
+    const isHome=botData.propertyIdx===0;
+    const opts=getOpts(isHome?cfg.botRoomsOpts:cfg.botSqmOpts);const idx=parseInt(val)-1;
+    if(isNaN(idx)||idx<0||idx>=opts.length){showUserMsg(val);await showBotMsg('Por favor escribe un número del 1 al '+opts.length+' 😊',200);return;}
+    showUserMsg(val);botData.sizeLabel=opts[idx].replace(/^[0-9️⃣]+\s*/,'').trim();
+    markStage(2);activateStage(3);
+    const found=cfg.plaques.find(p=>{
+      const a=p.name.toLowerCase().replace(/[^\w\sáéíóúñ]/gi,'').trim();
+      const b=botData.plagueName.toLowerCase();
+      return b.includes(a)||a.includes(b);
+    });
+    const price=found?(isHome?found.priceHome:found.priceComm):null;
+    const rec=found?cfg.recommendations[found.name]:null;
+    const priceMsg=price
+      ?'✅ El precio estimado para <strong>'+botData.plagueLabel+'</strong> en <strong>'+botData.propertyLabel+'</strong> ('+botData.sizeLabel+') es:\n\n💰 <strong>$'+price.toLocaleString('es-MX')+' MXN</strong>'
+      :'✅ Recibimos tu solicitud. Un asesor te confirmará el precio exacto.';
+    const recMsg=rec?'\n\n📋 <strong>Recomendaciones:</strong>\n'+rec:'';
+    lockInput();await showBotMsg(priceMsg+recMsg,400);
+    markStage(3);activateStage(4);
+    await showBotMsg(cfg.botClosing,600);
+    markStage(4);step='done';lockInput();
+    document.getElementById('chat-restart').style.display='block';return;
+  }
+  if(step==='done'){showUserMsg(val);await showBotMsg('¡Gracias! En un momento un asesor confirma tu cita 🗒️',300);}
+}
+
+function initStars(){
+  const row=document.getElementById('demo-stars');row.innerHTML='';
+  for(let i=1;i<=5;i++){
+    const b=document.createElement('button');b.className='star-btn';b.textContent='★';
+    b.setAttribute('aria-label',i+' estrella'+(i>1?'s':''));b.dataset.val=i;
+    b.onmouseenter=()=>hlS(i);b.onmouseleave=()=>hlS(0);b.onclick=()=>pickS(i);
+    row.appendChild(b);
+  }
+}
+function hlS(n){document.querySelectorAll('#demo-stars .star-btn').forEach((s,i)=>s.classList.toggle('lit',i<n));}
+function pickS(n){
+  document.querySelectorAll('#demo-stars .star-btn').forEach((s,i)=>{s.classList.toggle('lit',i<n);s.onclick=null;s.onmouseenter=null;s.onmouseleave=null;});
+  document.getElementById(n<=3?'rev-bad':'rev-good').classList.add('show');
+}
+function resetReview(){document.getElementById('rev-bad').classList.remove('show');document.getElementById('rev-good').classList.remove('show');initStars();}
+
+let adminUnlocked=false;
+function openAdmin(){document.getElementById('admin-overlay').classList.add('open');document.getElementById('pw-input').value='';document.getElementById('pw-error').classList.remove('show');if(!adminUnlocked){document.getElementById('pw-screen').style.display='flex';document.getElementById('admin-panel').style.display='none';}}
+function closeAdmin(){document.getElementById('admin-overlay').classList.remove('open');adminUnlocked=false;document.getElementById('pw-screen').style.display='flex';document.getElementById('admin-panel').style.display='none';}
+function checkPw(){const v=document.getElementById('pw-input').value;if(v===cfg.password){adminUnlocked=true;document.getElementById('pw-screen').style.display='none';document.getElementById('admin-panel').style.display='block';populateAdmin();}else{document.getElementById('pw-error').classList.add('show');document.getElementById('pw-input').value='';}}
+
+function populateAdmin(){
+  document.getElementById('cfg-hero-sub').value=cfg.heroSub;
+  document.getElementById('cfg-bot-name').value=cfg.botName;
+  document.getElementById('cfg-bot-welcome').value=cfg.botWelcome;
+  document.getElementById('cfg-bot-q-property').value=cfg.botQProperty;
+  document.getElementById('cfg-bot-property-opts').value=cfg.botPropertyOpts;
+  document.getElementById('cfg-bot-q-plague').value=cfg.botQPlague;
+  document.getElementById('cfg-bot-plague-opts').value=cfg.botPlagueOpts;
+  document.getElementById('cfg-bot-q-rooms').value=cfg.botQRooms;
+  document.getElementById('cfg-bot-rooms-opts').value=cfg.botRoomsOpts;
+  document.getElementById('cfg-bot-q-sqm').value=cfg.botQSqm;
+  document.getElementById('cfg-bot-sqm-opts').value=cfg.botSqmOpts;
+  document.getElementById('cfg-bot-closing').value=cfg.botClosing;
+  renderPlagueList();renderRecs();
+}
+function renderPlagueList(){
+  const list=document.getElementById('plague-list');list.innerHTML='';
+  cfg.plaques.forEach((p,i)=>{
+    const row=document.createElement('div');row.className='plague-item';
+    row.innerHTML='<input type="text" class="field-input" value="'+p.name+'" oninput="cfg.plaques['+i+'].name=this.value;renderRecs()"><input type="number" class="field-input" value="'+p.priceHome+'" oninput="cfg.plaques['+i+'].priceHome=+this.value"><input type="number" class="field-input" value="'+p.priceComm+'" oninput="cfg.plaques['+i+'].priceComm=+this.value"><button class="btn-rm" onclick="removePlague('+i+')">✕</button>';
+    list.appendChild(row);
+  });renderRecs();
+}
+function addPlague(){cfg.plaques.push({name:'Nueva plaga',priceHome:0,priceComm:0});renderPlagueList();}
+function removePlague(i){cfg.plaques.splice(i,1);renderPlagueList();}
+function renderRecs(){
+  const cont=document.getElementById('recommendations-list');cont.innerHTML='';
+  cfg.plaques.forEach(p=>{
+    const wrap=document.createElement('div');wrap.className='field-group';
+    const lbl=document.createElement('label');lbl.className='field-label';lbl.textContent=p.name||'Sin nombre';
+    const ta=document.createElement('textarea');ta.className='field-input field-textarea';ta.style.minHeight='50px';
+    ta.value=cfg.recommendations[p.name]||'';
+    ta.oninput=()=>{cfg.recommendations[p.name]=ta.value;};
+    wrap.appendChild(lbl);wrap.appendChild(ta);cont.appendChild(wrap);
+  });
+}
+function saveConfig(){
+  const cur=document.getElementById('cfg-pw-current').value;
+  const nw=document.getElementById('cfg-pw-new').value;
+  if(cur&&nw){if(cur!==cfg.password){alert('Contraseña actual incorrecta.');return;}cfg.password=nw;}
+  cfg.heroSub=document.getElementById('cfg-hero-sub').value;
+  cfg.botName=document.getElementById('cfg-bot-name').value;
+  cfg.botWelcome=document.getElementById('cfg-bot-welcome').value;
+  cfg.botQProperty=document.getElementById('cfg-bot-q-property').value;
+  cfg.botPropertyOpts=document.getElementById('cfg-bot-property-opts').value;
+  cfg.botQPlague=document.getElementById('cfg-bot-q-plague').value;
+  cfg.botPlagueOpts=document.getElementById('cfg-bot-plague-opts').value;
+  cfg.botQRooms=document.getElementById('cfg-bot-q-rooms').value;
+  cfg.botRoomsOpts=document.getElementById('cfg-bot-rooms-opts').value;
+  cfg.botQSqm=document.getElementById('cfg-bot-q-sqm').value;
+  cfg.botSqmOpts=document.getElementById('cfg-bot-sqm-opts').value;
+  cfg.botClosing=document.getElementById('cfg-bot-closing').value;
+  document.getElementById('hero-sub').textContent=cfg.heroSub;
+  document.getElementById('bot-name-display').textContent=cfg.botName;
+  restartBot();
+  const t=document.getElementById('save-toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  initStars();restartBot();
+  document.getElementById('admin-overlay').addEventListener('click',function(e){if(e.target===this)closeAdmin();});
+});
+</script>
+</body>
+</html>
